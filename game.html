@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaPipe Tic-Tac-Toe - Hand Gesture Game</title>
+    <link rel="stylesheet" href="game-styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Hand Gesture Tic-Tac-Toe</h1>
+        <p class="subtitle">Draw X and O with your finger in the air!</p>
+        
+        <!-- Game Mode Selection -->
+        <div id="modeSelection" class="mode-selection">
+            <h2>Choose Game Mode</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" id="singlePlayerBtn">
+                    <span class="mode-icon">🤖</span>
+                    <h3>Single Player</h3>
+                    <p>Play against Computer</p>
+                </button>
+                <button class="mode-btn" id="multiPlayerBtn">
+                    <span class="mode-icon">👥</span>
+                    <h3>Multiplayer</h3>
+                    <p>2 Players (Human vs Human)</p>
+                </button>
+            </div>
+        </div>
+        
+        <div class="main-content" id="gameContent" style="display: none;">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn">Start Camera</button>
+                    <button id="stopBtn" disabled>Stop Camera</button>
+                    <button id="mirrorBtn" disabled>🔄 Toggle Mirror</button>
+                    <button id="resetBtn">Reset Game</button>
+                    <button id="changeModeBtn">Change Mode</button>
+                </div>
+                
+                <div class="game-mode-indicator" id="gameModeIndicator" style="display: none;">
+                    <span id="gameModeText">Mode: Multiplayer</span>
+                </div>
+                
+                <div class="mirror-indicator" id="mirrorIndicator" style="display: none;">
+                    <span id="mirrorStatus">Mirror: OFF</span>
+                </div>
+            </div>
+            
+            <div class="game-section">
+                <div class="game-board" id="gameBoard">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                
+                <div class="game-info">
+                    <h3>Current Player: <span id="currentPlayer">X</span></h3>
+                    <div id="gameStatus" class="status">Draw a shape to play!</div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>📝 How to Play:</h3>
+                    <ol>
+                        <li><strong>Point with index finger:</strong> Move the X or O cursor</li>
+                        <li><strong>Victory Gesture (✌️):</strong> Place your mark in the cell</li>
+                        <li>Players alternate between X and O</li>
+                        <li>Get 3 in a row to win!</li>
+                    </ol>
+                    
+                    <div class="gesture-tips">
+                        <h4>✋ Gesture Tips:</h4>
+                        <ul>
+                            <li><strong>Point:</strong> Index finger only - moves cursor</li>
+                            <li><strong>Place Mark:</strong> Peace sign (index + middle finger)</li>
+                            <li><strong>Mirror:</strong> Toggle if cursor position is reversed</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="score-board">
+                    <h3>Score</h3>
+                    <div class="scores">
+                        <div>X: <span id="scoreX">0</span></div>
+                        <div>O: <span id="scoreO">0</span></div>
+                        <div>Draws: <span id="scoreDraw">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="game.js"></script>
+</body>
+</html>
